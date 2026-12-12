@@ -1,0 +1,13 @@
+﻿{% extends "base.html" %}
+{% block title %}Journal | IT Helpdesk{% endblock %}
+{% block heading %}Journal d'activité{% endblock %}
+{% block content %}
+<section class="page-intro"><div><h1>Traçabilité des actions</h1><p>Historique des opérations réalisées dans la plateforme.</p></div></section>
+<section class="panel">
+<div class="panel-heading"><div><div class="eyebrow">ACTIVITY LOG</div><h2>Événements récents</h2></div><span class="counter">{{ logs|length }} événements</span></div>
+<div class="table-wrap"><table><thead><tr><th>ACTION</th><th>DATE ET HEURE</th></tr></thead><tbody>
+{% for item in logs %}<tr><td><span class="log-dot"></span> {{ item.action }}</td><td>{{ item.created_at }}</td></tr>
+{% else %}<tr><td colspan="2" class="empty">Aucune activité enregistrée.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+{% endblock %}

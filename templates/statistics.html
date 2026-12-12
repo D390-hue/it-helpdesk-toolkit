@@ -1,0 +1,21 @@
+﻿{% extends "base.html" %}
+{% block title %}Statistiques | IT Helpdesk{% endblock %}
+{% block heading %}Statistiques{% endblock %}
+{% block content %}
+<section class="page-intro"><div><h1>Analyse du support</h1><p>Répartition des incidents par catégorie, statut et priorité.</p></div></section>
+<section class="panel"><div class="eyebrow">CATÉGORIES</div><h2>Incidents par catégorie</h2>
+{% for item in categories %}
+<div class="info-row"><span>{{ item.category }}</span><b class="lime">{{ item.total }}</b></div>
+{% else %}<p class="empty">Pas encore de données.</p>{% endfor %}
+</section>
+<section class="panel"><div class="eyebrow">SUIVI</div><h2>Incidents par statut</h2>
+{% for item in statuses %}
+<div class="info-row"><span>{{ item.status }}</span><b class="lime">{{ item.total }}</b></div>
+{% else %}<p class="empty">Pas encore de données.</p>{% endfor %}
+</section>
+<section class="panel"><div class="eyebrow">CRITICITÉ</div><h2>Incidents par priorité</h2>
+{% for item in priorities %}
+<div class="info-row"><span>{{ item.priority }}</span><b class="lime">{{ item.total }}</b></div>
+{% else %}<p class="empty">Pas encore de données.</p>{% endfor %}
+</section>
+{% endblock %}

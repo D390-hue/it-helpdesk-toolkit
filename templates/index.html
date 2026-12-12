@@ -1,0 +1,84 @@
+﻿{% extends "base.html" %}
+{% block title %}Dashboard | IT Helpdesk{% endblock %}
+{% block heading %}Tableau de bord{% endblock %}
+{% block content %}
+<section class="welcome">
+    <div>
+        <div class="eyebrow lime">CENTRE DE CONTRÔLE</div>
+        <h1>Bienvenue dans votre espace <span>IT.</span></h1>
+        <p>Supervision et gestion de votre environnement informatique.</p>
+    </div>
+    <div class="welcome-icon">⌘</div>
+</section>
+
+<section class="stats-grid">
+    <article class="stat-card">
+        <div class="stat-top"><span>TICKETS ENREGISTRÉS</span><b class="red-icon">▤</b></div>
+        <strong>{{ total }}</strong><small>Total historique</small>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span>TICKETS OUVERTS</span><b class="lime-icon">◷</b></div>
+        <strong>{{ opened }}</strong><small>En attente de traitement</small>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span>EN COURS</span><b class="red-icon">⌁</b></div>
+        <strong>{{ progress }}</strong><small>Interventions actives</small>
+    </article>
+    <article class="stat-card">
+        <div class="stat-top"><span>ÉQUIPEMENTS</span><b class="lime-icon">▣</b></div>
+        <strong>{{ asset_count }}</strong><small>Dans l'inventaire</small>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="panel">
+        <div class="panel-heading">
+            <div><div class="eyebrow">SUPPORT</div><h2>Tickets récents</h2></div>
+            <a class="text-link" href="/tickets">Voir tout →</a>
+        </div>
+        <div class="table-wrap">
+        <table>
+            <thead><tr><th>RÉFÉRENCE</th><th>TITRE</th><th>PRIORITÉ</th><th>STATUT</th></tr></thead>
+            <tbody>
+            {% for t in recent %}
+            <tr>
+                <td class="lime">#{{ t.id }}</td>
+                <td>{{ t.title }}</td>
+                <td><span class="priority">{{ t.priority }}</span></td>
+                <td><span class="status">{{ t.status }}</span></td>
+            </tr>
+            {% else %}
+            <tr><td colspan="4" class="empty">Aucun ticket enregistré.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-heading">
+            <div><div class="eyebrow">ACTIVITÉ</div><h2>Historique récent</h2></div>
+            <a class="text-link" href="/logs">Voir tout →</a>
+        </div>
+        {% for item in logs %}
+        <div class="log-item">
+            <span class="log-dot"></span>
+            <div><b>{{ item.action }}</b><small>{{ item.created_at }}</small></div>
+        </div>
+        {% else %}
+        <p class="empty">Aucune activité pour le moment.</p>
+        {% endfor %}
+    </article>
+</section>
+
+<section class="panel quick-panel">
+    <div class="eyebrow">ACTIONS RAPIDES</div>
+    <h2>Que souhaitez-vous faire ?</h2>
+    <div class="quick-actions">
+        <a href="/tickets" class="action-card"><span>＋</span><b>Nouveau ticket</b><small>Créer un incident</small></a>
+        <a href="/assets" class="action-card"><span>▣</span><b>Inventaire</b><small>Ajouter un équipement</small></a>
+        <a href="/diagnostics" class="action-card"><span>⌁</span><b>Diagnostic</b><small>Analyser le système</small></a>
+        <a href="/reports" class="action-card"><span>▧</span><b>Rapports</b><small>Exporter les données</small></a>
+    </div>
+</section>
+{% endblock %}

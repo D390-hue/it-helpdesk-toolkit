@@ -1,0 +1,30 @@
+﻿{% extends "base.html" %}
+{% block title %}Diagnostics | IT Helpdesk{% endblock %}
+{% block heading %}Diagnostics système{% endblock %}
+{% block content %}
+<section class="page-intro"><div><h1>État de votre système</h1><p>Informations et indicateurs de performance de la machine locale.</p></div></section>
+<section class="stats-grid three">
+<article class="stat-card"><div class="stat-top"><span>UTILISATION CPU</span><b class="red-icon">⌁</b></div><strong>{{ cpu }}%</strong><div class="progress"><i style="width:{{ cpu }}%"></i></div></article>
+<article class="stat-card"><div class="stat-top"><span>UTILISATION RAM</span><b class="lime-icon">▤</b></div><strong>{{ ram }}%</strong><small>{{ ram_total }} Go de mémoire</small><div class="progress lime-progress"><i style="width:{{ ram }}%"></i></div></article>
+<article class="stat-card"><div class="stat-top"><span>ESPACE DISQUE</span><b class="red-icon">▣</b></div><strong>{{ disk }}%</strong><small>{{ disk_total }} Go au total</small><div class="progress"><i style="width:{{ disk }}%"></i></div></article>
+</section>
+<section class="panel">
+<div class="eyebrow">INFORMATIONS MATÉRIELLES</div><h2>Système d'exploitation</h2>
+<div class="info-row"><span>Plateforme</span><b>{{ system }}</b></div>
+<div class="info-row"><span>Processeur</span><b>{{ processor }}</b></div>
+<div class="info-row"><span>Nom de machine</span><b>{{ config.get('SERVER_NAME') or 'Machine locale' }}</b></div>
+</section>
+<section class="panel">
+<div class="eyebrow">CONNECTIVITÉ</div><h2>Interfaces réseau IPv4</h2>
+<div class="table-wrap"><table><thead><tr><th>INTERFACE</th><th>ADRESSE IPV4</th></tr></thead><tbody>
+{% for i in interfaces %}<tr><td>{{ i.name }}</td><td class="lime">{{ i.address }}</td></tr>{% else %}<tr><td colspan="2" class="empty">Aucune interface disponible.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+<section class="panel">
+<div class="eyebrow">OUTIL RÉSEAU</div><h2>Test de résolution DNS</h2>
+<form method="post" action="/network-test" class="form-grid">
+<label class="field wide">Nom de domaine<input name="host" required placeholder="example.com"></label>
+<div class="wide"><button class="btn-primary">Lancer le test DNS</button></div>
+</form>
+</section>
+{% endblock %}

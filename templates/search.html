@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+{% block title %}Recherche | IT Helpdesk{% endblock %}
+{% block heading %}Recherche globale{% endblock %}
+{% block content %}
+<section class="page-intro"><div><h1>Recherche</h1><p>Rechercher des tickets et des équipements.</p></div></section>
+<section class="panel">
+<form method="get" action="/search" class="form-grid">
+<label class="field wide">Terme de recherche<input name="q" value="{{ query }}" placeholder="Nom, IP, catégorie..." autofocus></label>
+<div class="wide"><button class="btn-primary">Rechercher</button></div>
+</form>
+</section>
+<section class="panel">
+<h2>Tickets correspondants</h2>
+<div class="table-wrap"><table><tr><th>ID</th><th>Titre</th><th>Catégorie</th><th>Statut</th></tr>
+{% for t in tickets %}<tr><td>#{{ t.id }}</td><td>{{ t.title }}</td><td>{{ t.category }}</td><td>{{ t.status }}</td></tr>
+{% else %}<tr><td colspan="4" class="empty">Aucun ticket correspondant.</td></tr>{% endfor %}
+</table></div>
+</section>
+<section class="panel">
+<h2>Équipements correspondants</h2>
+<div class="table-wrap"><table><tr><th>ID</th><th>Nom</th><th>Utilisateur</th><th>IP</th></tr>
+{% for a in assets %}<tr><td>#{{ a.id }}</td><td>{{ a.name }}</td><td>{{ a.owner }}</td><td>{{ a.ip_address }}</td></tr>
+{% else %}<tr><td colspan="4" class="empty">Aucun équipement correspondant.</td></tr>{% endfor %}
+</table></div>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+﻿{% extends "base.html" %}
+{% block title %}Inventaire | IT Helpdesk{% endblock %}
+{% block heading %}Parc informatique{% endblock %}
+{% block content %}
+<section class="page-intro"><div><h1>Inventaire des actifs</h1><p>Centralisez les équipements de votre environnement informatique.</p></div></section>
+<section class="panel">
+<div class="eyebrow">NOUVEL ACTIF</div><h2>Ajouter un équipement</h2>
+<form method="post" class="form-grid">
+<label class="field">Nom de l'équipement<input name="name" required placeholder="PC-ADMIN-01"></label>
+<label class="field">Type<select name="asset_type"><option>Ordinateur</option><option>Serveur</option><option>Imprimante</option><option>Routeur</option><option>Switch</option><option>Autre</option></select></label>
+<label class="field">Utilisateur<input name="owner" placeholder="Nom de l'utilisateur"></label>
+<label class="field">Adresse IP<input name="ip_address" placeholder="192.168.1.10"></label>
+<div class="wide"><button class="btn-primary">＋ Ajouter l'équipement</button></div>
+</form>
+</section>
+<section class="panel">
+<div class="panel-heading"><a class="text-link" href="/export/assets">↓ Exporter CSV</a></div><div class="panel-heading"><div><div class="eyebrow">GESTION DES ACTIFS</div><h2>Équipements enregistrés</h2></div><span class="counter">{{ assets|length }} actifs</span></div>
+<div class="table-wrap"><table>
+<thead><tr><th>ID</th><th>NOM</th><th>TYPE</th><th>UTILISATEUR</th><th>ADRESSE IP</th><th>ÉTAT</th></tr></thead>
+<tbody>{% for a in assets %}
+<tr><td class="lime">#{{ a.id }}</td><td>{{ a.name }}</td><td>{{ a.asset_type }}</td><td>{{ a.owner }}</td><td>{{ a.ip_address }}</td><td><span class="status">{{ a.status }}</span></td></tr>
+{% else %}<tr><td colspan="6" class="empty">Aucun équipement enregistré.</td></tr>{% endfor %}</tbody>
+</table></div>
+</section>
+{% endblock %}
+
